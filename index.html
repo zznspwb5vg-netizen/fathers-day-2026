@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Dad — Father's Day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Caveat:wght@400;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Confetti canvas — always on top, pointer-events: none -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Back button (hidden on layer 0) -->
+  <button id="btn-back" class="back-btn" hidden onclick="goBack()" aria-label="Back to previous layer">
+    ← Back
+  </button>
+
+  <!-- Progress stamp indicator (hidden on layer 0) — dots are clickable to jump layers -->
+  <div id="progress" class="progress" aria-live="polite" aria-atomic="true" hidden>
+    <span class="progress-label">Stamp <span id="current-stamp">1</span> of 7</span>
+    <div class="progress-dots" id="progress-dots" role="navigation" aria-label="Jump to a layer"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       LAYER 0 — Sealed Envelope
+  ═══════════════════════════════════════════ -->
+  <section id="layer-0" class="layer active" data-layer="0" aria-label="Sealed envelope — Do Not Open Until Father's Day">
+    <div class="envelope-scene">
+
+      <div class="env-outer" id="env-outer">
+        <!-- Envelope body drawn with CSS -->
+        <div class="env-body">
+          <div class="env-flap-top"></div>
+          <div class="env-fold-left"></div>
+          <div class="env-fold-right"></div>
+          <div class="env-fold-bottom"></div>
+
+          <!-- Wax seal -->
+          <div class="wax-seal" id="wax-seal" aria-hidden="true">
+            <div class="seal-ring">
+              <div class="seal-face">
+                <span class="seal-glyph">✦</span>
+                <span class="seal-word">NAANA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="env-label-area">
+          <p class="env-classified">✦ &nbsp;TOP SECRET&nbsp; ✦</p>
+          <h1 class="env-headline">Do Not Open<br><em>Until Father's Day</em></h1>
+          <p class="env-sub">Something wonderful is waiting inside.</p>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="btn-break-seal" onclick="breakSeal()">
+        Break the Seal
+      </button>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       LAYER 1 — Passport Cover / Hero
+  ═══════════════════════════════════════════ -->
+  <section id="layer-1" class="layer" data-layer="1" aria-label="Official Passport of Dad">
+    <div class="passport-scene">
+
+      <div class="passport-spread">
+        <!-- Left cover -->
+        <div class="passport-cover" aria-hidden="true">
+          <div class="cover-emblem">⚜</div>
+          <p class="cover-republic">The Republic of</p>
+          <h2 class="cover-title">DAD</h2>
+          <p class="cover-division">Adventure Division</p>
+          <div class="cover-lines" aria-hidden="true"></div>
+        </div>
+
+        <!-- Right page -->
+        <div class="passport-page">
+          <div class="page-header-band">OFFICIAL TRAVEL DOCUMENT — FAMILY ISSUE</div>
+
+          <div class="page-body">
+            <!-- Photo placeholder: put images/hero-dad.jpg here -->
+            <div class="passport-photo-wrap">
+              <img
+                src="images/hero-dad.jpg"
+                alt="Dad — the legend himself"
+                class="passport-photo"
+                data-placeholder
+              >
+              <!-- Shown when hero-dad.jpg is missing -->
+              <div class="photo-ph" aria-label="Place hero-dad.jpg in images/ folder">
+                <span class="ph-icon">📷</span>
+                <span class="ph-name">hero-dad.jpg</span>
+              </div>
+            </div>
+
+            <div class="passport-details">
+              <div class="pd-row">
+                <span class="pd-label">FULL TITLE</span>
+                <span class="pd-value">World's Greatest Dad</span>
+              </div>
+              <div class="pd-row">
+                <span class="pd-label">CLASSIFICATION</span>
+                <span class="pd-value">Legendary</span>
+              </div>
+              <div class="pd-row">
+                <span class="pd-label">SPECIALTY</span>
+                <span class="pd-value">Saves Lives (Casually)</span>
+              </div>
+              <div class="pd-row">
+                <span class="pd-label">PLANS MADE</span>
+                <span class="pd-value">Always. Immediately.</span>
+              </div>
+              <div class="pd-row">
+                <span class="pd-label">UNCLE STATUS</span>
+                <span class="pd-value">Universe's Favourite</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rubber stamp — animates in -->
+          <div class="rubber-stamp stamp-red stamp-passport" id="passport-stamp" aria-label="Approved: Dad of the Year">
+            <span class="stamp-line-1">APPROVED</span>
+            <span class="stamp-line-2">Dad of the Year</span>
+          </div>
+
+          <!-- Decorative MRZ at bottom -->
+          <div class="mrz" aria-hidden="true">
+            <span>PDADD&lt;&lt;&lt;&lt;&lt;WORLDSGREATEST&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span>
+            <span>FATHERDAY&lt;&lt;&lt;&lt;2025&lt;&lt;LEGENDARY&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-next" onclick="nextLayer()">Continue the Journey →</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       LAYER 2 — Scratch-off Superpowers
+  ═══════════════════════════════════════════ -->
+  <section id="layer-2" class="layer" data-layer="2" aria-label="Scratch card: Secret Superpowers">
+    <div class="scratch-scene">
+
+      <div class="stamp-badge">CLASSIFIED DOCUMENT</div>
+      <h2 class="section-title">Your Top Secret<br><em>Superpowers</em></h2>
+      <p class="section-hint">Scratch to reveal what we've always known.</p>
+
+      <div class="scratch-wrap">
+        <!-- What gets revealed underneath the scratch layer -->
+        <div class="scratch-reveal" id="scratch-reveal" aria-label="Superpower list revealed when scratched">
+          <div class="power-grid">
+            <div class="power-item">
+              <span class="power-emoji" aria-hidden="true">🩺</span>
+              <strong class="power-name">Saves Lives</strong>
+              <span class="power-desc">Daily. Casually. Heroically.</span>
+            </div>
+            <div class="power-item">
+              <span class="power-emoji" aria-hidden="true">🧠</span>
+              <strong class="power-name">Infinite Wisdom</strong>
+              <span class="power-desc">Always the right call.</span>
+            </div>
+            <div class="power-item">
+              <span class="power-emoji" aria-hidden="true">😂</span>
+              <strong class="power-name">Master Joke Teller</strong>
+              <span class="power-desc">The timing is genetic.</span>
+            </div>
+            <div class="power-item">
+              <span class="power-emoji" aria-hidden="true">🗺️</span>
+              <strong class="power-name">Adventure Architect</strong>
+              <span class="power-desc">Already has a plan.</span>
+            </div>
+            <div class="power-item">
+              <span class="power-emoji" aria-hidden="true">⭐</span>
+              <strong class="power-name">Universe's Fav. Uncle</strong>
+              <span class="power-desc">It's not even close.</span>
+            </div>
+          </div>
+          <p class="scratch-legal">These powers are clinically verified and cannot be returned.</p>
+        </div>
+
+        <!-- Canvas overlaid on top — user scratches this away -->
+        <canvas id="scratch-canvas" aria-label="Scratch here to reveal superpowers — click and drag"></canvas>
+      </div>
+
+      <!-- Hidden until enough is scratched -->
+      <button class="btn-next btn-hidden" id="btn-scratch-next" onclick="nextLayer()">Open the Next Layer →</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       LAYER 3 — Pull-tab: The Dad Manual
+  ═══════════════════════════════════════════ -->
+  <section id="layer-3" class="layer" data-layer="3" aria-label="Manila folder: The Dad Manual">
+    <div class="folder-scene">
+
+      <div class="manila-folder">
+        <div class="folder-tab">CONFIDENTIAL // Entry #247</div>
+        <div class="folder-body">
+
+          <!-- Peek strip visible before pull — always shown -->
+          <div class="folder-peek">
+            <span class="peek-text">DAD MANUAL — For Family Eyes Only</span>
+          </div>
+
+          <!-- Document window: overflow hidden, expands on pull -->
+          <div class="folder-doc-window" id="folder-doc-window">
+            <article class="folder-document" id="folder-document">
+              <header class="doc-header">
+                <p class="doc-classification">⊛ FOR FAMILY USE ONLY ⊛</p>
+                <h2 class="doc-title">DAD MANUAL</h2>
+                <p class="doc-subtitle">Entry #247: <em>How to Be [Dad's Name]</em></p>
+                <div class="doc-rule" aria-hidden="true"></div>
+              </header>
+              <ol class="manual-steps">
+                <li><strong>Wake up.</strong> Already be the smartest person in the room.</li>
+                <li><strong>Have a plan</strong> for whatever anyone wants to do. Always.</li>
+                <li><strong>Make everyone feel</strong> like the most important person in the world.</li>
+                <li><strong>Tell a joke.</strong> Land it perfectly. Take a bow.</li>
+                <li><strong>Save someone's life.</strong> Call it "just doing my job."</li>
+                <li><strong>Find something new to learn.</strong> Be genuinely, contagiously excited about it.</li>
+                <li><strong>Repeat.</strong> Never. Get. Less. Cool.</li>
+              </ol>
+              <p class="doc-warning">⚠ Warning: Results not replicable. Model discontinued after one production run.</p>
+            </article>
+          </div>
+
+          <!-- Pull tab -->
+          <button
+            class="pull-tab"
+            id="pull-tab"
+            aria-label="Pull tab to read the Dad Manual"
+            onclick="pullDocument()"
+          >
+            <span class="pull-arrows" aria-hidden="true">▲ ▲ ▲</span>
+            <span class="pull-label">PULL TAB</span>
+            <span class="pull-arrows" aria-hidden="true">▲ ▲ ▲</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="btn-next btn-hidden" id="btn-folder-next" onclick="nextLayer()">Open the Next Layer →</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       LAYER 4 — Spin the Globe
+  ═══════════════════════════════════════════ -->
+  <section id="layer-4" class="layer" data-layer="4" aria-label="Destination wheel — spin to pick our next adventure">
+    <div class="wheel-scene">
+
+      <div class="stamp-badge">TRAVEL DIVISION</div>
+      <h2 class="section-title">Where To Next?</h2>
+      <p class="section-hint">Spin to pick our next adventure.</p>
+
+      <div class="wheel-container">
+        <div class="wheel-pointer" aria-hidden="true">▼</div>
+        <canvas id="wheel-canvas" width="300" height="300" aria-label="Spinning destination wheel with six options"></canvas>
+      </div>
+
+      <button class="btn-primary btn-spin" id="btn-spin" onclick="spinWheel()">✦ &nbsp;SPIN&nbsp; ✦</button>
+
+      <div class="dest-reveal" id="dest-reveal" hidden aria-live="polite">
+        <div class="dest-card">
+          <div class="dest-stamp-wrap">
+            <div class="rubber-stamp stamp-navy dest-stamp" id="dest-stamp" aria-label="Selected destination"></div>
+          </div>
+          <p class="dest-memory" id="dest-memory"></p>
+
+          <div class="polaroid-row">
+            <!-- Photo placeholders: vacation-1.jpg, vacation-2.jpg, vacation-3.jpg in images/ -->
+            <figure class="polaroid" style="--rot: -4deg">
+              <img src="images/vacation-1.jpg" alt="A favourite vacation memory" data-placeholder>
+              <div class="photo-ph small" aria-label="vacation-1.jpg">📷<br>vacation-1.jpg</div>
+              <figcaption>Best trip yet</figcaption>
+            </figure>
+            <figure class="polaroid" style="--rot: 3deg">
+              <img src="images/vacation-2.jpg" alt="Another great adventure together" data-placeholder>
+              <div class="photo-ph small" aria-label="vacation-2.jpg">📷<br>vacation-2.jpg</div>
+              <figcaption>Adventure finds you.</figcaption>
+            </figure>
+          </div>
+
+          <p class="dest-closer">No matter where we go, the best part is going with you.</p>
+        </div>
+        <button class="btn-next" onclick="nextLayer()">Open the Next Layer →</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       LAYER 5 — "Open When…" Envelopes
+  ═══════════════════════════════════════════ -->
+  <section id="layer-5" class="layer" data-layer="5" aria-label="Open When envelopes pinned to a corkboard">
+    <div class="corkboard-scene">
+
+      <h2 class="section-title">Open When&hellip;</h2>
+      <p class="section-hint">For every occasion. Flip each envelope to read it.</p>
+
+      <div class="corkboard" role="list">
+
+        <div class="cork-env" data-id="appreciated" role="listitem">
+          <div class="env-card" tabindex="0" role="button" aria-label="Open When You Want to Feel Appreciated — click to flip">
+            <div class="env-front">
+              <div class="env-flap-small" aria-hidden="true"></div>
+              <p class="env-tag">Open When&hellip;</p>
+              <p class="env-occasion"><strong>You Want to Feel Appreciated</strong></p>
+            </div>
+            <div class="env-back">
+              <p class="env-joke">Everything you do — the big stuff, the small stuff, the 'just in case' stuff — it doesn't go unnoticed.</p>
+              <p class="env-note">We see it. We feel it. We're grateful for all of it.</p>
+            </div>
+          </div>
+          <div class="pushpin" aria-hidden="true"></div>
+        </div>
+
+        <div class="cork-env" data-id="advice" role="listitem">
+          <div class="env-card" tabindex="0" role="button" aria-label="Open When You Need Advice — click to flip">
+            <div class="env-front">
+              <div class="env-flap-small" aria-hidden="true"></div>
+              <p class="env-tag">Open When&hellip;</p>
+              <p class="env-occasion"><strong>You Need Advice</strong></p>
+            </div>
+            <div class="env-back">
+              <p class="env-joke">Ask yourself: <em>What would I do?</em><br>Then do that.</p>
+              <p class="env-note">You're usually right.</p>
+            </div>
+          </div>
+          <div class="pushpin" aria-hidden="true"></div>
+        </div>
+
+        <div class="cork-env" data-id="bored" role="listitem">
+          <div class="env-card" tabindex="0" role="button" aria-label="Open When You're Bored — click to flip">
+            <div class="env-front">
+              <div class="env-flap-small" aria-hidden="true"></div>
+              <p class="env-tag">Open When&hellip;</p>
+              <p class="env-occasion"><strong>You're Bored</strong></p>
+            </div>
+            <div class="env-back">
+              <p class="env-joke">Call any of us —<br>for fun and love.</p>
+            </div>
+          </div>
+          <div class="pushpin" aria-hidden="true"></div>
+        </div>
+
+        <div class="cork-env" data-id="loved" role="listitem">
+          <div class="env-card" tabindex="0" role="button" aria-label="Open When You Need to Know You're Loved — click to flip">
+            <div class="env-front">
+              <div class="env-flap-small" aria-hidden="true"></div>
+              <p class="env-tag">Open When&hellip;</p>
+              <p class="env-occasion"><strong>You Need to Know You're Loved</strong></p>
+            </div>
+            <div class="env-back">
+              <p class="env-joke">You're the reason we all turned out okay. The reason we know what it means to love something bigger than yourself.</p>
+              <p class="env-note">We got so lucky. <em>I</em> got so lucky.</p>
+            </div>
+          </div>
+          <div class="pushpin" aria-hidden="true"></div>
+        </div>
+
+        <!-- Easter egg: barely visible, label tiny -->
+        <div class="cork-env cork-secret" data-id="uncle" role="listitem" aria-label="Secret envelope">
+          <div class="env-card" tabindex="0" role="button" aria-label="Uncle Mode — secret envelope, click to open">
+            <div class="env-front">
+              <div class="env-flap-small" aria-hidden="true"></div>
+              <p class="env-tag" style="font-size:0.6rem; opacity:0.7;">Shh…</p>
+              <p class="env-occasion" style="font-size:0.65rem;"><strong>Uncle Mode 🔒</strong></p>
+            </div>
+            <div class="env-back">
+              <p class="env-joke" style="font-size:0.82rem;">🏆 CLASSIFIED<br>Everyone's Favourite Uncle Certificate</p>
+              <p class="env-note" style="font-size:0.75rem;">You didn't earn this. You were just born this way.<br><em>We're sorry for the rest of the family.</em></p>
+            </div>
+          </div>
+          <div class="pushpin pushpin-secret" aria-hidden="true"></div>
+        </div>
+
+      </div><!-- .corkboard -->
+
+      <button class="btn-next" id="btn-cork-next" onclick="nextLayer()">Open the Next Layer →</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       LAYER 6 — Constellation Memory Map
+  ═══════════════════════════════════════════ -->
+  <section id="layer-6" class="layer layer-constellation" data-layer="6" aria-label="Constellation memory map — click each star to reveal a memory">
+    <div class="constellation-scene">
+
+      <h2 class="section-title light">The Stars of the Story</h2>
+      <p class="section-hint light">Click each star to read its secret.</p>
+
+      <div class="star-field" id="star-field" aria-label="Five named stars in a constellation">
+        <!-- Background stars injected by JS -->
+
+        <!-- SVG constellation lines (drawn by JS) -->
+        <svg class="const-lines" id="const-lines" aria-hidden="true"></svg>
+
+        <!-- Interactive stars -->
+        <button class="star-pt" data-star="wisdom"     style="left:22%;top:28%" aria-label="Click to reveal The Wisdom">
+          <span class="star-glow" aria-hidden="true"></span>
+          <span class="star-lbl">The Wisdom</span>
+        </button>
+        <button class="star-pt" data-star="humor"      style="left:64%;top:22%" aria-label="Click to reveal The Humor">
+          <span class="star-glow" aria-hidden="true"></span>
+          <span class="star-lbl">The Humor</span>
+        </button>
+        <button class="star-pt" data-star="heart"      style="left:43%;top:52%" aria-label="Click to reveal The Heart">
+          <span class="star-glow" aria-hidden="true"></span>
+          <span class="star-lbl">The Heart</span>
+        </button>
+        <button class="star-pt" data-star="adventures" style="left:18%;top:68%" aria-label="Click to reveal The Adventures">
+          <span class="star-glow" aria-hidden="true"></span>
+          <span class="star-lbl">The Adventures</span>
+        </button>
+        <button class="star-pt" data-star="legacy"     style="left:72%;top:63%" aria-label="Click to reveal The Legacy">
+          <span class="star-glow" aria-hidden="true"></span>
+          <span class="star-lbl">The Legacy</span>
+        </button>
+      </div>
+
+      <!-- Star card popup -->
+      <div class="star-card" id="star-card" hidden role="dialog" aria-modal="true" aria-labelledby="star-card-title">
+        <button class="star-card-close" onclick="closeStarCard()" aria-label="Close memory card">✕</button>
+        <h3 class="star-card-title" id="star-card-title"></h3>
+        <p class="star-card-text" id="star-card-text"></p>
+      </div>
+
+      <!-- Family photo — appears when all 5 stars are clicked -->
+      <figure class="family-polaroid" id="family-polaroid" hidden aria-label="Family photo — appears after all five stars are revealed">
+        <img src="images/all_of_us.jpg" alt="The whole family together">
+        <figcaption>All of us. The whole gang.</figcaption>
+      </figure>
+
+      <button class="btn-next btn-light btn-hidden" id="btn-stars-next" onclick="nextLayer()">Open the Final Layer →</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       LAYER 7 — Final Keepsake
+  ═══════════════════════════════════════════ -->
+  <section id="layer-7" class="layer" data-layer="7" aria-label="Final keepsake card">
+    <div class="keepsake-scene">
+
+      <div class="keepsake-card">
+
+        <div class="keepsake-top">
+          <div class="ks-ornament" aria-hidden="true">✦ ── ✦ ── ✦</div>
+          <p class="ks-overline">The Grand Stamp of Approval</p>
+
+          <div class="rubber-stamp stamp-red stamp-grand" aria-label="Certified: World's Greatest Dad, Father's Day 2025">
+            <span class="stamp-line-1">CERTIFIED</span>
+            <span class="stamp-line-2">World's Greatest Dad</span>
+            <span class="stamp-year">Father's Day 2026</span>
+          </div>
+        </div>
+
+        <div class="ks-quotes">
+          <blockquote>"Everyone who meets you feels like they matter. That's not a skill — that's who you are."</blockquote>
+          <blockquote>"You showed us the world isn't something to be cautious about — it's something to run toward."</blockquote>
+          <blockquote>"The jokes. The timing. The delivery. We're all trying to be as funny as you. We're not close."</blockquote>
+        </div>
+
+        <!-- Photo collage placeholders: hero-dad.jpg, vacation-1.jpg, family-1.jpg -->
+        <div class="ks-photos" aria-label="Photo collage">
+          <figure class="polaroid ks-pol-1" style="--rot:-5deg">
+            <img src="images/hero-dad.jpg" alt="Dad — the legend" data-placeholder>
+            <div class="photo-ph small" aria-label="hero-dad.jpg">📷<br>hero-dad.jpg</div>
+            <figcaption>The man himself</figcaption>
+          </figure>
+          <figure class="polaroid ks-pol-2" style="--rot:2deg">
+            <img src="images/vacation-1.jpg" alt="A family adventure" data-placeholder>
+            <div class="photo-ph small" aria-label="vacation-1.jpg">📷<br>vacation-1.jpg</div>
+            <figcaption>The adventures</figcaption>
+          </figure>
+          <figure class="polaroid ks-pol-3" style="--rot:-3deg">
+            <img src="images/all_of_us.jpg" alt="The whole family">
+            <figcaption>All of us</figcaption>
+          </figure>
+        </div>
+
+        <!-- Extra photo grid — populated by JS from EXTRA_PHOTOS -->
+        <div class="ks-extra-grid" id="ks-extra-grid">
+          <p class="ks-extra-label">✦ &nbsp;More Memories&nbsp; ✦</p>
+          <div class="ks-extra-photos" id="ks-extra-photos"></div>
+        </div>
+
+        <div class="ks-signature">
+          <p class="sig-opener">With all our love,</p>
+          <p class="sig-name">Veeksha, Viz, Amma</p>
+          <p class="sig-date">Father's Day, 2026</p>
+        </div>
+
+        <div class="ks-ornament-bottom" aria-hidden="true">✦ ── ✦ ── ✦</div>
+
+        <div class="ks-actions">
+          <button class="btn-action" onclick="shareOrPrint()" aria-label="Save or share this page">
+            💌 &nbsp;Save This Page
+          </button>
+        </div>
+
+      </div><!-- .keepsake-card -->
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
